@@ -1,0 +1,12 @@
+{
+  "name": "ytdlp-gui",
+  "version": "1.0.0",
+  "description": "A simple GUI for yt-dlp",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^33.0.0"
+  }
+}

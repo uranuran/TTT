@@ -1,0 +1,67 @@
+// Ctrl+Space at the top level offers fuller score templates.
+title "君の恋人になったら"
+composer "Xanadu Live 2026/9/6"
+
+tempo 140
+time 4/4
+key f major
+
+part kbd {
+  section Intro {
+    a'4. a8 f4 e | f g f e8 f | | | break
+    | s2. e8 f | c'4. bes8 f4 e | f4 g f2 | break
+  }
+  section B {
+    f g e f | des e f2 | f4 g e f | a d e,2 | break
+    bes'1 | c2 d | des ees | f g4 a8 bes | break
+  }
+  section C {
+    a'1( | a4) a g f | d2@fall a'4 a | e' e d c | break
+  }
+  section ~C1 {
+    d' e2. | f1 | bes,2 b | c2 g'4 a8 bes | break
+  }
+  section ~C2 {
+    d' e2. | f1 | e2 f | g2. c8 e , | break
+    f8 f g2. | | | break
+  }
+  section Guitar {
+    bes'1 | c2 d | bes e | g a4 c, | break
+    | | | | break
+  }
+  section D {
+    e'1 | e2 g | f1 | g2 a | break
+    bes,2 bes | d1 | d2 ees | f g@chord(Bb) | break
+    f4 f f f | e2. a8 a | e e d4 c2 | d2 d | break
+    a'1 | bes,2 c | d g4@tenuto a8  bes | | break
+    a1 | a2 g4 f | e,2 a4 a | e'4 e d c | break
+    d2 e | f1 | e4 f g2 | g1 | break
+  }
+  section Outro {
+    | | | f g f e8~ e | f1@tenuto
+  }
+}
+
+chords prog {
+  section A {
+    Fm | C
+  }
+}
+
+form main { Intro B |: C [1. C1] :| [2. C2] Guitar D ~Intro ~Intro Outro }
+
+score main {
+  chords prog
+  chords prog as roman
+  grandStaff {
+    staff kbd
+    staff kbd
+ }
+  staff kbd as lines 1
+
+}
+
+score main "hoe"
+{
+  staff kbd
+}

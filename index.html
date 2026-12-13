@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1a1a2e">
+<link rel="manifest" href="manifest.json">
+<title>渋滞チェック</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans',sans-serif;background:#1a1a2e;color:#fff;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.container{display:flex;flex-direction:column;height:100dvh;padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom) 12px;gap:12px}
+h1{text-align:center;font-size:14px;font-weight:500;color:#888;padding:8px 0;letter-spacing:.05em}
+.card{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:20px;text-decoration:none;color:#fff;transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden}
+.card:active{transform:scale(.97)}
+.card-shutoko{background:linear-gradient(135deg,#e63946 0%,#c1121f 100%)}
+.card-shutoko-simple{background:linear-gradient(135deg,#d63384 0%,#ab296a 100%)}
+.card-kanto{background:linear-gradient(135deg,#f77f00 0%,#e36414 100%)}
+.card-icon{font-size:48px;margin-bottom:12px}
+.card-title{font-size:28px;font-weight:700;letter-spacing:.05em}
+.card-sub{font-size:13px;margin-top:8px;opacity:.8}
+.card::after{content:'';position:absolute;top:-50%;right:-50%;width:100%;height:100%;background:radial-gradient(circle,rgba(255,255,255,.08) 0%,transparent 70%);pointer-events:none}
+.footer{text-align:center;font-size:11px;color:#555;padding:4px 0}
+
+@media(prefers-color-scheme:light){
+  html,body{background:#f0f0f5;color:#333}
+  h1{color:#666}
+  .footer{color:#999}
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>渋滞チェックapp</h1>
+  <a class="card card-shutoko" href="https://www.jartic.or.jp/map/?p=C01" target="_blank" rel="noopener">
+    <div class="card-icon">🛣️</div>
+    <div class="card-title">首都高</div>
+    <div class="card-sub">首都高速道路の渋滞情報</div>
+  </a>
+  <a class="card card-shutoko-simple" href="https://search.shutoko-eng.jp/traffic/kisei-sp-v2.png?ver=202607202225" rel="noopener">
+    <div class="card-icon">📋</div>
+    <div class="card-title">首都高簡易版</div>
+    <div class="card-sub">首都高速の規制情報（画像）</div>
+  </a>
+  <a class="card card-kanto" href="https://www.jartic.or.jp/map/?p=A03" target="_blank" rel="noopener">
+    <div class="card-icon">🗾</div>
+    <div class="card-title">関東甲信越</div>
+    <div class="card-sub">関東・甲信エリアの渋滞情報</div>
+  </a>
+  <div class="footer">JARTIC 日本道路交通情報センター</div>
+</div>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
+</script>
+</body>
+</html>
